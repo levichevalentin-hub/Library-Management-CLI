@@ -8,32 +8,37 @@ from datetime import datetime
 
 def main():
     print()
-    print( "Login, please enter your data")
+    print( "Login, please enter your credentials")
     print( "====================")
     print()
     if not login():
-        print( "\nSorry, you've entered wrong name and password!")
+        print( "\nSorry, you've entered wrong credentials.")
         return
-    komanda = '0'
-    while komanda != 'X':
-        komanda = menu()
-        if komanda == '1':
-            findBook()
-        elif komanda == '2':
-            searchBooks()
-        elif komanda == '3':
-            listBooks()
-        elif komanda == '4':
-            updateBook()
-        elif komanda == '5':
-            addBook()
-        elif komanda == '6':
-            AvgPoint()
-        elif komanda == '7':
-            PointChart()
-        elif komanda == '8':
-            NumGen()
-    print( "Goodbye!")
+
+
+    actions = {
+    '1': ("Searching a book (by ID)", findBook),
+    '2': ("Searching a book (by genre)", searchBooks),
+    '3': ("Review of all books", listBooks),
+    '4': ("Update book information", updateBook),
+    '5': ("Add a new book", addBook),
+    '6': ("Average point calculation", AvgPoint),
+    '7': ("Point chart visualization", PointChart),
+    '8': ("Number generator", NumGen),
+}
+
+komanda = '0'
+while komanda != 'X':
+    komanda = menu()
+    
+    if komanda in actions:
+        description, func = actions[komanda]
+        print(f"Executing: {description}")
+        func()
+    elif komanda != 'X':
+        print("Invalid choice!")
+
+print("Goodbye!")
 
 def menu():
     printMenu()
